@@ -27,7 +27,7 @@ Hyperduck keeps only its most recent links (30 in the history checked on 2026-11
 ## Requirements
 
 - Hyperduck for Mac with history turned on. Hyperduck's history is off by default. When it is off, the command shows **Turn on History** (↵). Hyperduck saves only the links that arrive after you turn it on.
-- macOS can ask whether Raycast may access data from other apps. Allow it, or the command shows "Could not read Hyperduck history".
+- macOS can ask whether Raycast may access data from other apps. If access is blocked, the command shows "Could not read Hyperduck history": press ↵ to copy the path of Hyperduck's folder and open **Files & Folders** in System Settings. There, add the folder for Raycast (⌘⇧G in the folder picker, then paste the path), allow it, and try again.
 
 ## Actions
 

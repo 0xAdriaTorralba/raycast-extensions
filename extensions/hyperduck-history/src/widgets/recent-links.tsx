@@ -9,6 +9,7 @@ import {
   recentLinks,
   relativeAge,
 } from "../hyperduck";
+import { ALLOW_ACCESS_TITLE, openAccessSettings } from "../privacy";
 import { loadArchive, loadHidden } from "../storage";
 
 /** A widget list shows up to twelve items. */
@@ -45,7 +46,7 @@ function emptyState(result: LoadResult | undefined): { title: string; subtitle?:
     if (result.kind === "denied") {
       return {
         title: "Could not read Hyperduck history",
-        subtitle: "Allow Raycast to access data from other apps",
+        subtitle: "Press ↵ to allow access in System Settings",
       };
     }
     return { title: "Could not read Hyperduck history", subtitle: result.message };
@@ -60,6 +61,7 @@ export default function RecentLinks() {
   const { data, isLoading, revalidate } = usePromise(load);
   const links = data?.ok ? data.links : [];
   const historyOff = data?.ok === true && !data.enabled;
+  const accessDenied = data?.ok === false && data.kind === "denied";
   const now = Date.now();
 
   return (
@@ -68,6 +70,9 @@ export default function RecentLinks() {
       layout="rows"
       actions={
         <ActionPanel>
+          {accessDenied ? (
+            <Action title={ALLOW_ACCESS_TITLE} icon={Icon.LockUnlocked} onAction={openAccessSettings} />
+          ) : null}
           <Action
             // The command asks for confirmation and makes the change. The widget only leads there.
             title={historyOff ? "Turn on History…" : "Open Hyperduck History"}

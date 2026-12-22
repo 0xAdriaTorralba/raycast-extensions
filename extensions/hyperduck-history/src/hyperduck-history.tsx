@@ -22,6 +22,7 @@ import {
   mergeLinks,
   readHyperduckHistory,
 } from "./hyperduck";
+import { ALLOW_ACCESS_TITLE, openAccessSettings } from "./privacy";
 import { ARCHIVE_KEY, HIDDEN_KEY, loadArchive, loadHidden } from "./storage";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -148,6 +149,9 @@ export default function Command() {
           description={error.message}
           actions={
             <ActionPanel>
+              {kind === "denied" ? (
+                <Action title={ALLOW_ACCESS_TITLE} icon={Icon.LockUnlocked} onAction={openAccessSettings} />
+              ) : null}
               <Action title="Try Again" icon={Icon.ArrowClockwise} onAction={revalidate} />
               {kind === "missing" ? null : <Action.ShowInFinder path={HYPERDUCK_PLIST} />}
             </ActionPanel>

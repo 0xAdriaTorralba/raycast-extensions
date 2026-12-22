@@ -3,10 +3,13 @@ import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
+/** Hyperduck's shared group container: the folder that macOS protects as data from another app. */
+export const HYPERDUCK_FOLDER = join(homedir(), "Library/Group Containers/group.com.sindresorhus.Hyperduck.shared");
+
 /** Hyperduck (Mac) keeps its received-link history in this shared group-container preferences file. */
 export const HYPERDUCK_PLIST = join(
-  homedir(),
-  "Library/Group Containers/group.com.sindresorhus.Hyperduck.shared/Library/Preferences/group.com.sindresorhus.Hyperduck.shared.plist",
+  HYPERDUCK_FOLDER,
+  "Library/Preferences/group.com.sindresorhus.Hyperduck.shared.plist",
 );
 
 /** Seconds between the Unix epoch (1970) and the Apple reference date (2001-01-01 UTC). */
@@ -149,7 +152,7 @@ export async function readHyperduckHistory(path = HYPERDUCK_PLIST): Promise<Hype
     if (code === "EPERM" || code === "EACCES") {
       throw new HyperduckError(
         "denied",
-        "macOS refused to let Raycast read Hyperduck's data. Allow Raycast to access data from other apps, then try again.",
+        "macOS blocked Raycast from reading Hyperduck's data. Press ↵ to copy its folder path and open Files & Folders settings. There, add the folder for Raycast: press ⌘⇧G in the folder picker, paste the path, and allow it.",
       );
     }
     throw new HyperduckError("unreadable", `Could not read Hyperduck history: ${(error as Error).message}`);

@@ -1,5 +1,9 @@
 # Hyperduck History Changelog
 
+## [Allow Access from Raycast] - {PR_MERGE_DATE}
+
+- When macOS blocks access to Hyperduck's data, ↵ now copies the path of Hyperduck's folder and opens Files & Folders in System Settings, where you can add it for Raycast. The command and the Recent Links widget both have this action.
+
 ## [Turn on History] - 2026-12-22
 
 - Add a Turn on History action, shown when Hyperduck's history is off. It asks first, then changes only that Hyperduck setting.
